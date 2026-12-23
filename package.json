@@ -1,0 +1,47 @@
+{
+  "name": "notoola",
+  "productName": "Notoola",
+  "version": "1.2.0",
+  "description": "AI-powered audio summarizer",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "author": "Group6",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.5.0",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-mysql-session": "^3.0.3",
+    "express-session": "^1.18.1",
+    "fomantic-ui-css": "^2.9.3",
+    "fs": "^0.0.1-security",
+    "gulp": "^5.0.0",
+    "i18n": "^0.15.1",
+    "jquery": "^3.7.1",
+    "mysql2": "^3.14.1",
+    "nodemon": "^3.1.10",
+    "semantic-ui-css": "^2.5.0",
+    "tree-kill": "^1.2.2"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.group6.notoola",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "icon": "img/notoolaicon.ico",
+      "target": [
+        "msi"
+      ]
+    }
+  }
+}

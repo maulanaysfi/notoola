@@ -1,0 +1,15 @@
+<h2>Profil Saya</h2>
+<form method="POST" action="/profile">
+    <input type="text" name="firstName" value="<%= user.firstName %>" placeholder="First Name" required />
+    <input type="text" name="lastName" value="<%= user.lastName %>" placeholder="Last Name" required />
+    <input type="email" name="email" value="<%= user.email %>" placeholder="Email" required />
+    <input type="text" name="username" value="<%= user.username %>" placeholder="Username" required />
+    <button type="submit">Simpan Perubahan</button>
+</form>
+
+<p>Dibuat pada: <%= new Date(user.created_at).toLocaleString() %></p>
+<p>Terakhir diubah: <%= new Date(user.updated_at).toLocaleString() %></p>
+<span style="color: rgb(16, 188, 13);"><%= success %></span>
+
+<a href="/dashboard">Kembali ke Dashboard</a>
+<a href="/index">Utama</a>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script src="/jquery/dist/jquery.min.js"></script>
+        <script src="/fomantic-ui-css/semantic.min.js"></script>
+        <link rel="stylesheet" href="/fomantic-ui-css/semantic.min.css">
+        <link rel="stylesheet" href="/css/style.css">
+        <title>Notoola</title>
+    </head>
+    <body>
+        <div class="ui centered grid middle aligned full-height">
+            <div class="eight wide column" style="max-width: 500px; min-width: 400px;">
+                <div class="ui raised center aligned padded segment">
+                  <div class="ui centered medium image">
+                    <img src="/img/text-notoola-inverted.png" alt="text-logo">
+                  </div>
+                  <form action="/login" method="POST" class="ui large form">
+                    <div class="ui vertical segment">
+                      <div class="field">
+                        <div class="ui left icon input" data-tooltip="This field is required." data-position="right center" data-variation="orange">
+                          <i class="user icon"></i>
+                          <input type="text" name="username" placeholder="Username">
+                        </div>
+                      </div>
+                      <div class="field">
+                        <div class="ui left icon input" data-tooltip="This field is required." data-position="right center" data-variation="orange">
+                          <i class="lock icon"></i>
+                          <input type="password" name="password" placeholder="Password">
+                        </div>
+                      </div>
+            
+                      <button class="ui fluid large blue submit button"><%= __('loginButton') %></button>
+                    </div>
+                      
+                    <% if (error) { %>
+                      <div class="ui tiny red message" id="formMessage" style="margin: 0;">
+                        <%= error %>
+                      </div>
+                    <% } %>
+                    <% if (success) { %>
+                      <div class="ui tiny green message" id="formMessage" style="margin: 0;">
+                        <%= success %>
+                      </div>
+                    <% } %>
+                  </form>
+
+                  <div class="ui divider" style="margin-block: 10px;"></div>
+                  <div class="ui container" style="margin-bottom: 10px;">
+                    <span class="ui text"><%= __('registerText') %></span>
+                  </div>
+                  <a href="/register" class="ui fluid large teal submit button"><%= __('registerButton') %></a>
+                  <div class="ui basic segment fitted">
+                    <a href="?lang=id">ID Indonesia</a> | <a href="?lang=en">EN English</a>
+                  </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="renderer.js"></script>
+    </body>
+</html>

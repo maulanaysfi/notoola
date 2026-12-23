@@ -1,0 +1,122 @@
+body {
+    background-image: linear-gradient(to bottom right, #7B8FFA, #FFFFFF);
+    height: 100vh;
+}
+
+.full-height {
+    height: 100vh;
+}
+
+.main-navbar {
+    background-color: rgba(0, 0, 0, 0.4) !important;
+    padding: 5px !important;
+    border-radius: 0 !important;
+}
+
+.pusher {
+    background-image: linear-gradient(to bottom right, #7B8FFA, #FFFFFF) !important;
+    height: 100vh;
+}
+
+.ui.secondary.menu-button {
+    padding: 8px 10px 8px 10px;
+    background-color: rgba(255, 255, 255, 0.4);
+    transition: 0.4s;
+}
+
+.menu-icon {
+    width: 23px;
+    height: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+
+.menu-icon div {
+    background-color: #FFFFFF;
+    height: 3px;
+    width: 100%;
+    border-radius: 2px;
+}
+
+.main-container {
+    height: 80vh !important;
+    align-content: end;
+}
+
+.summarized-content {
+    max-height: 50vh !important;
+    height: 50vh !important;
+    background-color: rgba(255, 255, 255, 0.32) !important;
+    border-radius: 10px !important;
+    margin-bottom: 6vh !important;
+}
+
+.ui.basic.mic-button {
+    padding: 1vh;
+    margin: 0;
+    border-radius: 50%;
+    height: 120px;
+    width: 120px;
+}
+
+.ui.left.vertical.sidebar.menu {
+    background-image: linear-gradient(to bottom right, #7B8FFA, #c1c9f6);
+}
+
+.ui.modal .scrolling.content::-webkit-scrollbar {
+    width: 0px;
+    background: transparent;
+}
+
+.ui.modal .scrolling.content {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.mic-container {
+    transition: opacity 0.3s ease, visibility 0.3s ease !important;
+    position: absolute;
+    transform: translate(27%, -3%);
+}
+
+.mic-loader {
+    transition: opacity 0.3s ease, visibility 0.3s ease !important;
+}
+
+.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+#successMessage {
+    position: fixed;
+    top: 80px; /* atau center: 50% + transform */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    width: 25rem;
+}  
+
+.summary-preview {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-height: 90px; 
+    white-space: normal;
+}
+
+.meta {
+    margin-top: 0.5em;
+    font-size: 0.8em;
+    color: gray;
+}
+  

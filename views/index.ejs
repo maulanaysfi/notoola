@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notoola</title>
+    <script src="/jquery/dist/jquery.min.js"></script>
+    <script src="/fomantic-ui-css/semantic.min.js"></script>
+    <link rel="stylesheet" href="/fomantic-ui-css/semantic.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="ui left vertical sidebar wide inverted menu">
+        <div class="ui basic padded segment big">
+            <div class="ui basic center aligned segment">
+                <img src="/img/text-notoola.png" class="ui image big">
+                <p style="color: #ffffff;">v1.2.0 release</p>
+            </div>
+            <a class="item" id="openPreferences">
+                <div>
+                    <i class="icon setting large"></i> <%= __('indexPreference') %>
+                </div>
+            </a>
+        
+            <a class="item" id="openHistory">
+                <div>
+                    <i class="icon history large"></i> <%= __('indexHistory') %>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <div class="pusher">
+        <div class="ui center aligned segment main-navbar">
+            <div class="ui container">
+                <div class="ui secondary menu" style="align-items: center;">
+                    <div class="left item">
+                        <button id="sidebarButton" class="ui secondary button menu-button">
+                            <div class="menu-icon">
+                                <div></div>
+                                <div></div>
+                                <div></div>
+                            </div>
+                        </button>
+                    </div>
+                    <img src="/img/notoola.png" class="ui image" style="width: auto; height: 53px;">
+                    <div class="right item">
+                        <a class="item" id="profileButton" style="padding: 0; border-radius: 50%;">
+                            <i class="user circle icon big" style="margin: 0; height: 45px; width: 45px; font-size: 45px;"></i>                
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <% if (success) { %>
+            <div class="ui floating success center aligned message" id="successMessage">
+                <i class="close icon"></i>
+                <div class="header">
+                    <%= __('indexSuccessEditProfileMessage') %>
+                </div>
+            </div>
+        <% } %>
+
+        <div class="ui popup" id="profilePopup" style="min-width: 160px; padding: 0; text-align: left;">
+            <div class="content" style="padding: 1rem;">
+                <p style="margin-bottom: 1px;"><%= __('welcome') %></p>
+                <h3 class="ui header" style="margin: 0;">
+                    <%= user.firstName %> <%= user.lastName %>
+                </h3>
+            </div>
+            <div class="ui divider" style="margin: 0;"></div>
+            <div class="menu">
+                <a class="item" id="editProfileButton" style="margin: 0;">
+                    <i class="edit icon"></i>
+                    <%= __('indexEditProfile') %>
+                </a>
+                <a class="item" style="margin: 0;" href="/logout">
+                    <i class="log out icon"></i>
+                    <%= __('indexLogoutProfile') %>
+                </a>
+            </div>
+        </div>
+
+        <div class="ui longer small modal" id="editProfileModal">
+            <div class="scrolling content" style="padding-bottom: 0;">
+                <div class="ui basic segment">
+                    <h2 class="ui header">
+                        <i class="user icon"></i>
+                        <div class="content"><%= __('indexEdit') %>
+                            <div class="sub header"><%= __('indexTxt') %></div>
+                        </div>
+                    </h2>
+
+                    <form action="/profile" method="POST" id="editProfileForm" class="ui large form">
+                        <div class="ui vertical segment">
+                            <div class="two fields">
+                                <div class="field">
+                                    <div class="ui left icon input">
+                                        <i class="address card icon"></i>
+                                        <input type="text" value="<%= user.firstName %>" name="firstName" placeholder="First Name">
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <div class="ui left icon input">
+                                        <i class="address card icon"></i>
+                                        <input type="text" value="<%= user.lastName %>" name="lastName" placeholder="Last Name">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="two fields">
+                                <div class="field">
+                                    <div class="ui left icon input">
+                                        <i class="user icon"></i>
+                                        <input type="text" value="<%= user.username %>" name="username" placeholder="Username">
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <div class="ui left icon input">
+                                        <i class="mail icon"></i>
+                                        <input type="email" value="<%= user.email %>" name="email" placeholder="E-mail">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="actions">
+                <div class="ui negative button"><%= __('indexCancel') %></div>
+                <button type="submit" form="editProfileForm" id="editProfileSubmit" class="ui positive button"><%= __('indexSave') %></button>
+            </div>
+        </div>
+        
+        <div class="ui container main-container">
+            <div class="ui container" id="summarizedContainer" style="display: none;">
+            <!-- <div class="ui container" id="summarizedContainer"> -->
+                <div class="ui centered grid">
+                    <div class="fifteen wide column">
+                        <div class="ui big scrolling segment summarized-content">
+                            <div class="ui container">
+                                <div id="summarized-text-container"></div>
+                                <p id="main-text-container"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="ui center aligned container">
+                <h3 class="ui header container transition" id="buttonStatus"><%= __('indexMic') %></h3>
+                <button class="ui basic button mic-button" id="startRecord">
+                    <div class="mic-container">
+                        <i id="mic-icon" class="black microphone huge icon"></i>
+                    </div>
+                    <div class="ui big active inline loader hidden mic-loader"></div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="ui longer small modal" id="preferences">
+        <div class="scrolling content">
+            <div class="ui basic segment">
+                <h2 class="ui header">
+                    <i class="icon setting"></i>
+                    <div class="content"><%= __('indexPreference') %>
+                        <div class="sub header"><%= __('indexPreferenceText') %></div>
+                    </div>
+                </h2>
+
+                <div class="ui divider"></div>
+                
+                <p class="ui medium header"><%= __('indexAudio') %></p>
+                <div class="ui toggle checkbox">
+                    <input checked type="checkbox">
+                    <label><%= __('indexPreferenceAudio') %></label>
+                </div>
+                <br><br>
+                <div class="ui toggle checkbox">
+                    <input checked type="checkbox">
+                    <label><%= __('indexPreferenceMic') %></label>
+                </div>
+                <br><br>
+                <div class="ui toggle checkbox">
+                    <input checked type="checkbox">
+                    <label><%= __('indexPreferenceTranscript') %></label>
+                </div>
+                <br><br>
+                
+                <select id="microphone-select" class="ui fluid search dropdown">
+                    <option value=""><%= __('indexSelectMic') %></option>
+                </select>
+
+                <div id="micDeviceStatus" class="status-message hidden"></div>
+
+                <br>
+                <button class="ui grey button" id="micSensitivityButton"><%= __('indexAdjustSensitivityMic') %></button>
+                <br><br>
+                
+                <div class="ui divider"></div>
+                <p class="ui medium header"><%= __('indexLanguage') %></p>
+                <select class="ui selection dropdown" id="languageSelect">
+                    <option selected value="en">English</option>
+                    <option value="id">Indonesia</option>
+                </select>
+                <br><br>
+
+                <div class="ui divider"></div>
+                <p class="ui medium header"><%= __('indexSystem') %></p>
+                
+                <div class="ui toggle checkbox">
+                    <input type="checkbox">
+                    <label><%= __('indexWarningPop-up') %></label>
+                </div>
+                <br><br>
+                
+                <div class="ui toggle checkbox">
+                    <input type="checkbox">
+                    <label><%= __('indexWarningAudio') %></label>
+                </div>
+                <br><br>
+                
+            </div>
+        </div>
+        <div class="actions">
+            <div class="ui negative button"><%= __('indexCancel') %></div>
+            <button id="savePreferencesButton" class="ui positive button"><%= __('indexSave') %></button>
+        </div>
+    </div>
+
+    <div class="ui tiny modal" id="micSensitivityModal">
+        <div class="ui basic padded segment">
+            <div class="ui centered grid">
+                <p class=""><%= __('indexSensitivityMic') %></p>
+                <div class="fourteen wide column">
+                    <div class="ui labeled slider"  id="micSensitivitySlider"></div>
+                </div>
+            </div>
+        </div>
+        <div class="actions">
+            <button class="ui cancel button"><%= __('indexCancel') %></button>
+            <button class="ui primary approve button" id="micSensitivityCloseButton">Terapkan</button>
+        </div>
+    </div>
+
+    <div class="ui longer large modal" id="history">
+        <div class="scrolling content">
+            <div class="ui basic segment">
+                <h2 class="ui header">
+                    <i class="icon setting"></i>
+                    <div class="content"><%= __('indexHistory') %>
+                        <div class="sub header"><%= __('indexSummary') %></div>
+                    </div>
+                </h2>
+                <div class="ui vertical segment">
+                    <% if (summaries) { %>
+                        <% if (summaries.length === 0) { %>
+                            <div class="ui message"><%= __('indexNoHistory') %></div>
+                        <% } else { %>
+                            <div class="ui relaxed divided list">
+                                <% summaries.forEach(item => { %>
+                                    <div class="item">
+                                        <div class="ui segment summary-preview">
+                                            <div class="ui grid" style="max-height: 58px; padding: 10px;">
+                                                <div class="one wide column" style="max-height: 58px; padding: 7px 0px 0px 0.7vw">
+                                                    <i class="large file alternate middle aligned icon"></i>
+                                                </div>
+                                                <div class="fifteen wide column summary-preview" style="max-height: 35px; padding: 2px 0 0 0;">
+                                                    <%= item.summary %>
+                                                    <div class="meta"><%= item.created_at.toLocaleString() %></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                <% }) %>
+                            </div>
+                        <% } %>
+                    <% } %>
+                </div>                  
+            </div>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+    <script>
+        window.localeStrings = {
+            mic: {
+                starting: "<%= __('indexMicStarting') %>",
+                started: "<%= __('indexMicStarted') %>"
+            }
+        };
+    </script>
+</body>
+</html>
